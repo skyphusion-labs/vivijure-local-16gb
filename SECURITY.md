@@ -95,6 +95,16 @@ Current open advisories (re-verified in S6) and why each is UNREACHABLE in this 
   model's T5 / CLIP tokenizer (not Marian / Donut), while `get_imports` / `get_configuration_file` run
   during `from_pretrained` on the PINNED model id, never on attacker-influenced input. So there is no
   caller-reachable ReDoS.
+- HIGH -- `transformers` GHSA-xrqw-3rrv-vx5w (path traversal in `save_pretrained()` through
+  `chat_template` names; fixed in 5.10.0) and GHSA-x9r9-c232-4q39 (`load_custom_generate()` writes remote code
+  to the cache before the trust check; affects 4.49.0 through 5.8.1; no patched version yet). Measured
+  2026-12-03 with `grep -rnE "save_pretrained|load_custom_generate|custom_generate|trust_remote_code|chat_template"`
+  over this repo's Python and JS source: no match, so neither function is called. Both also need a
+  malicious Hugging Face repo, and this backend loads only pinned model ids. The fix to 5.10.0 is not
+  taken: 5.10.0 runs on Python 3.10, so the base image does not block it, but `diffusers` 0.38 is not built
+  against `transformers` 5 and 5.x breaks the T5 tokenizer load (see above). Moving is a re-proof on real
+  silicon, not a pin bump. Owner: skyphusion-labs/vivijure-local-12gb#201 (covers both repos). The alerts
+  stay open until then; GHSA-x9r9 has no upstream patch.
 - The endpoint is token-gated and tunnel-only (see Scope above), not a public multi-tenant surface.
 
 The re-pin is now DONE (not merely scheduled): the diffusers `trust_remote_code` / `custom_pipeline`
