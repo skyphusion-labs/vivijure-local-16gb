@@ -27,6 +27,17 @@ updates:
       - dependency-name: "torch"
       - dependency-name: "torchvision"
       - dependency-name: "av"
+      # accelerate 1.16.0 and peft 0.22.0 require Python >=3.11. deploy/runtime.Dockerfile is
+      # nvidia/cuda:12.4.1-runtime-ubuntu22.04, which ships Python 3.10, so pip finds no matching
+      # distribution and docker-build-smoke fails (#194 / #178). Lift these ignores in the change
+      # that moves the runtime image to Python 3.11+ (vivijure#848 section 5).
+      - dependency-name: "accelerate"
+        versions: [">=1.16.0"]
+      - dependency-name: "peft"
+        versions: [">=0.22.0"]
+      # imageio 2.38.1 and later require Python >=3.11 (same reason). ==2.38.* is that series.
+      - dependency-name: "imageio"
+        versions: ["==2.38.*"]
     groups:
       pip-minor-patch:
         patterns: ["*"]
