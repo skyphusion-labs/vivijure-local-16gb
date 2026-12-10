@@ -31,7 +31,7 @@ av==17.1.0                 # frame-accurate clip write. DO NOT bump to 18.x: av 
 boto3==1.44.14
 
 # --- local keyframe preview (action=preview / vivijure-local#153) ---
-PyYAML>=6.0.3
+PyYAML>=6.0.4
 Pillow>=12.3.0
 
 # --- local SDXL cast train (action=train_lora) ---
