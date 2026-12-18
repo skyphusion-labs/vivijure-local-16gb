@@ -8,6 +8,8 @@ name: tests
 # GitHub-hosted runners; this repo flips public at announce, so ubuntu-latest is the safe choice now.
 
 on:
+  merge_group:
+    types: [checks_requested]
   push:
     branches: [main]
   pull_request:
