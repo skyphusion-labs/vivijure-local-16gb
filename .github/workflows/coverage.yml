@@ -8,6 +8,8 @@ name: coverage
 # Does NOT use actions/upload-code-coverage (paid Code Quality).
 
 on:
+  merge_group:
+    types: [checks_requested]
   pull_request:
   push:
     branches: [main]
