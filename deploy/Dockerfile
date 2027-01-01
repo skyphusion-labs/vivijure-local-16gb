@@ -13,7 +13,7 @@
 #
 # RUNTIME BASE, pinned by TAG (and, once runtime-build.yml has run, by @sha256 digest for reproducible
 # builds). runtime-build.yml auto-opens a PR that repins this line to tag@digest.
-ARG RUNTIME_REF=ghcr.io/skyphusion-labs/vivijure-local-16gb:runtime-t1@sha256:3f3dcf947387fca4fd07c1a73d3c14074af3c3e46630fa2043765f5f3b7bfe1e
+ARG RUNTIME_REF=ghcr.io/skyphusion-labs/vivijure-local-16gb:runtime-t1@sha256:6c57330132cc7fd7d991b210be2ace4af62cd4c6859df65cddecb927450330bb
 FROM ${RUNTIME_REF}
 
 WORKDIR /app
